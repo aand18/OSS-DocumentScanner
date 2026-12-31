@@ -61,7 +61,9 @@ jobs:
                   # explicit: the action's default tries to install the legacy
                   # 'tools' package, which no longer exists (API 36 needs
                   # compileSdk 36 / build-tools 36.1.0 from before-plugins.gradle)
-                  packages: 'platform-tools platforms;android-36 build-tools;36.1.0'
+                  # emulator package: `ns prepare`'s doctor check fails (exit 127)
+                  # without the emulator binary, even though no emulator is used
+                  packages: 'platform-tools platforms;android-36 build-tools;36.1.0 emulator'
 
             - name: Setup NDK
               uses: nttld/setup-ndk@v1
