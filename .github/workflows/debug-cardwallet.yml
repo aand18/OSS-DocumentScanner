@@ -56,6 +56,12 @@ jobs:
 
             - name: Setup Android SDK
               uses: android-actions/setup-android@v3
+              with:
+                  cmdline-tools-version: '15859902'
+                  # explicit: the action's default tries to install the legacy
+                  # 'tools' package, which no longer exists (API 36 needs
+                  # compileSdk 36 / build-tools 36.1.0 from before-plugins.gradle)
+                  packages: 'platform-tools platforms;android-36 build-tools;36.1.0'
 
             - name: Setup NDK
               uses: nttld/setup-ndk@v1
