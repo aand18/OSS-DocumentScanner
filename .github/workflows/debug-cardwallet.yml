@@ -1,10 +1,10 @@
 name: 'debug-cardwallet'
 
 # Fork-only debug build for crash investigation: a non-release (unminified,
-# source maps, logging) CardWallet whose applicationId is suffixed with
-# `.debug` and whose label reads "OSS Card Wallet (debug)", so it installs
-# side by side with the release build. The indicator patch on this branch
-# logs INDICATOR_TRACE lines and survives a destroyed indicator.
+# source maps, logging) CardWallet built with APP_ID
+# com.akylas.cardwallet.debug (label "OSS Card Wallet (debug)") so it
+# installs side by side with the release build. The indicator patch on
+# this branch logs INDICATOR_TRACE lines and survives a destroyed indicator.
 on:
     workflow_dispatch:
 
@@ -83,31 +83,41 @@ jobs:
             - name: Download native libs
               run: sh scripts/ci.prepare.sh --platform android
 
+            # The localize plugin keys strings by $APP_ID: alias the cardwallet
+            # entries under the debug id (label gets a "(debug)" suffix) so
+            # app_name and translations still resolve. Runs on the checkout
+            # only; the repo files are untouched.
+            - name: Alias i18n for the debug id
+              run: |
+                  python3 - <<'PY'
+                  import json, glob
+                  for path in glob.glob('app/i18n/*.json'):
+                      data = json.load(open(path))
+                      base = data.get('$com.akylas.cardwallet')
+                      if not isinstance(base, dict):
+                          continue
+                      alias = json.loads(json.dumps(base))
+                      if isinstance(alias.get('app'), dict) and isinstance(alias['app'].get('name'), str):
+                          alias['app']['name'] += ' (debug)'
+                      data['$com.akylas.cardwallet.debug'] = alias
+                      json.dump(data, open(path, 'w'), ensure_ascii=False, indent=4)
+                  PY
+
             - name: Prepare debug Android project
               env:
-                  APP_ID: com.akylas.cardwallet
-                  APP_BUILD_PATH: build/cardwallet
+                  APP_ID: com.akylas.cardwallet.debug
+                  APP_BUILD_PATH: build/cardwallet-debug
                   APP_RESOURCES: App_Resources/cardwallet
                   NS_LOGGING: '1'
               run: ns prepare android
 
-            - name: Rename generated project for parallel install
-              run: |
-                  # applicationId only in the app module's generated build.gradle:
-                  # flavor detection, themes and i18n still see com.akylas.cardwallet.
-                  sed -i 's/com\.akylas\.cardwallet/com.akylas.cardwallet.debug/g' build/cardwallet/android/app/build.gradle
-                  grep -n 'applicationId' build/cardwallet/android/app/build.gradle
-                  # Label in every generated values strings.xml.
-                  grep -rl 'OSS Card Wallet' build/cardwallet/android/app/src/main/res --include='strings.xml' | xargs -r sed -i 's/OSS Card Wallet/OSS Card Wallet (debug)/g'
-                  grep -rn 'app_name' build/cardwallet/android/app/src/main/res/values/strings.xml | head -n 2
-
             - name: Assemble debug APK (arm64-v8a)
-              working-directory: build/cardwallet/android
+              working-directory: build/cardwallet-debug/android
               run: ./gradlew :app:assembleDebug -PabiFilters=arm64-v8a --stacktrace
 
             - uses: actions/upload-artifact@v4
               with:
                   name: cardwallet-debug-arm64-v8a
-                  path: build/cardwallet/android/app/build/outputs/apk/debug/*.apk
+                  path: build/cardwallet-debug/android/app/build/outputs/apk/debug/*.apk
                   retention-days: 14
                   if-no-files-found: error

@@ -4,7 +4,7 @@ const loggingEnabled = !!process.env['NS_LOGGING'];
 const playstoreBuild = !!process.env['PLAY_STORE_BUILD'];
 
 const id = process.env['APP_ID'];
-const CARD_APP = id === 'com.akylas.cardwallet';
+const CARD_APP = !!id && id.startsWith('com.akylas.cardwallet');
 // the akylas runtime lacks the Mac Catalyst fixes of @nativescript/ios 9.1
 const catalystBuild = process.argv.includes('catalyst');
 module.exports = {

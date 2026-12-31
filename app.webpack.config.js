@@ -166,7 +166,10 @@ module.exports = (env, params = {}) => {
     const supportedLocales = readdirSync(join(projectRoot, appPath, 'i18n'))
         .filter((s) => s.endsWith('.json'))
         .map((s) => s.replace('.json', ''));
-    const supportedColorThemes = readdirSync(join(projectRoot, appPath, 'themes', appId))
+    // debug builds use a suffixed id (com.akylas.cardwallet.debug): themes
+    // still live under the base app id
+    const themeAppId = appId.replace(/\.debug$/, '');
+    const supportedColorThemes = readdirSync(join(projectRoot, appPath, 'themes', themeAppId))
         .filter((s) => s.endsWith('.json'))
         .map((s) => s.replace('.json', ''));
     console.log('supportedLocales', supportedLocales);
@@ -181,7 +184,7 @@ module.exports = (env, params = {}) => {
     });
     if (isIOS) {
         supportedColorThemes.forEach((l) => {
-            config.externals.push(`~/themes/${appId}/${l}.json`);
+            config.externals.push(`~/themes/${themeAppId}/${l}.json`);
         });
     }
 
@@ -239,7 +242,7 @@ module.exports = (env, params = {}) => {
         __APP_ID__: `"${appId}"`,
         __APP_VERSION__: `"${appVersion}"`,
         __APP_BUILD_NUMBER__: `${parseInt(buildNumber, 10)}`,
-        CARD_APP: appId === 'com.akylas.cardwallet',
+        CARD_APP: appId.startsWith('com.akylas.cardwallet'),
         SUPPORTED_LOCALES: JSON.stringify(supportedLocales),
         SUPPORTED_COLOR_THEMES: JSON.stringify(supportedColorThemes),
         APP_DEFAULT_COLOR_THEME: `"default"`,
