@@ -1197,7 +1197,8 @@
                                         </gridlayout>
                                     </Template>
                                 </pager>
-                                {#if multipleQR}
+                                <!-- always mounted: the pager keeps calling setSelection on it after
+                                     an edit drops the count to one, and a destroyed indicator crashes -->
                                     <pagerindicator
                                         color="#80808066"
                                         height={16}
@@ -1206,8 +1207,8 @@
                                         pagerViewId="qrPager"
                                         row={1}
                                         selectedColor={colorOnSurface}
-                                        type="worm" />
-                                {/if}
+                                        type="worm"
+                                        visibility={multipleQR ? 'visible' : 'collapse'} />
                             </gridlayout>
                         {/if}
                         {#if hasImages}
