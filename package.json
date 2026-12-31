@@ -90,7 +90,7 @@
         "@nativescript-community/ui-lottie": "6.1.0",
         "@nativescript-community/ui-menu": "1.13.0",
         "@nativescript-community/ui-pager": "14.4.1",
-        "@nativescript-community/ui-pager-indicator": "14.4.1",
+        "@nativescript-community/ui-pager-indicator": "patch:@nativescript-community/ui-pager-indicator@npm%3A14.4.1#~/.yarn/patches/@nativescript-community-ui-pager-indicator-npm-14.4.1-ebf0d396b6.patch",
         "@nativescript-community/ui-persistent-bottomsheet": "0.2.0",
         "@nativescript-community/ui-popover": "0.3.0",
         "@nativescript-community/ui-progress": "1.13.0",

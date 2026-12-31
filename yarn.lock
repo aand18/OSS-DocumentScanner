@@ -20,7 +20,7 @@ __metadata:
 
 "@akylas/nativescript-app-tools@file:tools::locator=root-workspace-0b6124%40workspace%3A.":
   version: 1.0.0
-  resolution: "@akylas/nativescript-app-tools@file:tools#tools::hash=3496ab&locator=root-workspace-0b6124%40workspace%3A."
+  resolution: "@akylas/nativescript-app-tools@file:tools#tools::hash=4cd5a6&locator=root-workspace-0b6124%40workspace%3A."
   dependencies:
     "@dotenvx/dotenvx": "npm:1.51.4"
     "@nativescript-community/fontmin": "npm:0.9.11"
@@ -74,7 +74,7 @@ __metadata:
     typescript: "npm:5.9.3"
     typescript-eslint: "npm:8.53.0"
     webpack-bundle-analyzer: "npm:4.10.2"
-  checksum: 10/17479d2b55c4676efb7e4b5fc6308a079f0fe9eb6faee752e460fb7425ea10c0805eef94f2be747377753bb8153f99a4aef8d1c77c9ad6bf3e79553eda6f4eb9
+  checksum: 10/09591459b6670ab9d46eea081c8e1f5599c570df056952a0a0578732ed5d56722bca476445879ac06d1680231705c676afd7958dcf63c8b47321c947c8af7ab7
   languageName: node
   linkType: hard
 
@@ -1551,6 +1551,13 @@ __metadata:
   version: 14.4.1
   resolution: "@nativescript-community/ui-pager-indicator@npm:14.4.1"
   checksum: 10/da1962b401f5a93fa80cf2d75de117ded6b60d82299db144904e5718ba68197942ecaff4076b0494570d0bdd3c2512714e6d31e1df7f6ccec986c4bf1a2a2258
+  languageName: node
+  linkType: hard
+
+"@nativescript-community/ui-pager-indicator@patch:@nativescript-community/ui-pager-indicator@npm%3A14.4.1#~/.yarn/patches/@nativescript-community-ui-pager-indicator-npm-14.4.1-ebf0d396b6.patch":
+  version: 14.4.1
+  resolution: "@nativescript-community/ui-pager-indicator@patch:@nativescript-community/ui-pager-indicator@npm%3A14.4.1#~/.yarn/patches/@nativescript-community-ui-pager-indicator-npm-14.4.1-ebf0d396b6.patch::version=14.4.1&hash=085025"
+  checksum: 10/7366af049718351d762d947cc9c7b5cf8f18ba861e4baf87be5796bbcfeb05dbddfae0041400f6bf42c94abc4d6244de745d854364b884528fa76693e4f87188
   languageName: node
   linkType: hard
 
@@ -9644,7 +9651,7 @@ __metadata:
     "@nativescript-community/ui-lottie": "npm:6.1.0"
     "@nativescript-community/ui-menu": "npm:1.13.0"
     "@nativescript-community/ui-pager": "npm:14.4.1"
-    "@nativescript-community/ui-pager-indicator": "npm:14.4.1"
+    "@nativescript-community/ui-pager-indicator": "patch:@nativescript-community/ui-pager-indicator@npm%3A14.4.1#~/.yarn/patches/@nativescript-community-ui-pager-indicator-npm-14.4.1-ebf0d396b6.patch"
     "@nativescript-community/ui-persistent-bottomsheet": "npm:0.2.0"
     "@nativescript-community/ui-popover": "npm:0.3.0"
     "@nativescript-community/ui-progress": "npm:1.13.0"

@@ -1,0 +1,17 @@
+diff --git a/index.android.js b/index.android.js
+index 963eda127b0bd8d873a56a724e6468dcd7341922..a75d24c257f902f9f23837110efd21414c1d1e3e 100644
+--- a/index.android.js
++++ b/index.android.js
+@@ -15,6 +15,12 @@ export class PagerIndicator extends PagerIndicatorBase {
+         this.nativeViewProtected.setInteractiveAnimation(animated);
+     }
+     setSelection(index, animated = true) {
++        // DEBUG ONLY (fork debug/indicator-trace): prove whether the crash is a
++        // setSelection on a destroyed indicator, then survive it so the log stays.
++        console.log('INDICATOR_TRACE setSelection index=' + index + ' animated=' + animated + ' nativeViewProtected=' + (this.nativeViewProtected ? 'present' : 'NULL'));
++        if (!this.nativeViewProtected) {
++            return;
++        }
+         if (animated) {
+             this.nativeViewProtected.setSelection(index);
+         }
