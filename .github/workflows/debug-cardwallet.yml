@@ -78,6 +78,11 @@ jobs:
                   ns usage-reporting disable
                   ns error-reporting disable
 
+            # Prebuilt OpenCV/Tesseract native libs, as in release_android.yml:
+            # without them `ns prepare` fails copying .../cpp/opencv.
+            - name: Download native libs
+              run: sh scripts/ci.prepare.sh --platform android
+
             - name: Prepare debug Android project
               env:
                   APP_ID: com.akylas.cardwallet
