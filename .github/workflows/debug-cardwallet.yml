@@ -41,8 +41,12 @@ jobs:
             - name: Enable Corepack (Yarn 4)
               run: corepack enable
 
+            # Mutable install, as in release_android.yml: --immutable rejects the
+            # file:tools resolution hash drift on a fresh submodule checkout.
             - name: Install dependencies
-              run: yarn install --immutable
+              run: yarn install
+              env:
+                  YARN_ENABLE_IMMUTABLE_INSTALLS: false
 
             - name: Set up JDK 17
               uses: actions/setup-java@v4
