@@ -18,7 +18,8 @@ initVariables({
     keepSurfaceContainerHigh: __IOS__,
     tintWindow: __IOS__,
     getTheme: (colorTheme) => {
-        const theme = require(`~/themes/${__APP_ID__}/${colorTheme}.json`);
+        // debug builds use a suffixed id: themes live under the base app id
+        const theme = require(`~/themes/${__APP_ID__.replace(/\.debug$/, '')}/${colorTheme}.json`);
         return __IOS__ ? withSystemColors(theme) : theme;
     }
 });
